@@ -212,7 +212,7 @@ def _demo_intro(mode):
         f"**{brand} (demo mode)**. I'm running without an AI key, so full "
         "conversational answers are switched off — but my **agentic tools** are live. "
         "Try:\n\n"
-        "- `What is (17.5/100) * 2480?`\n"
+        "- `What is 17.5% of 2,480?`\n"
         "- `Forecast the trend of 12, 15, 14, 19, 23`\n"
         "- `What time is it?`"
     )
