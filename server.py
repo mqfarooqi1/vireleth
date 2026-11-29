@@ -108,12 +108,18 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             return self._send_json(400, {"error": "Invalid JSON body"})
 
+        if not isinstance(data, dict):
+            return self._send_json(400, {"error": "Expected a JSON object"})
+
         messages = data.get("messages", [])
-        mode = data.get("mode", "general")
-        if mode not in config.SYSTEM_PROMPTS:
-            mode = "general"
         if not isinstance(messages, list) or not messages:
             return self._send_json(400, {"error": "No messages provided"})
+        if any(not isinstance(message, dict) for message in messages):
+            return self._send_json(400, {"error": "Messages must be JSON objects"})
+
+        mode = data.get("mode", "general")
+        if not isinstance(mode, str) or mode not in config.SYSTEM_PROMPTS:
+            mode = "general"
 
         # Keep only the fields we need, cap history length for safety.
         clean = [
@@ -121,6 +127,8 @@ class Handler(BaseHTTPRequestHandler):
             for m in messages
             if m.get("content")
         ][-40:]
+        if not clean:
+            return self._send_json(400, {"error": "No messages provided"})
 
         try:
             result = providers.chat(clean, mode)

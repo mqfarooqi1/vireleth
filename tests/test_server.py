@@ -98,3 +98,23 @@ class DemoServerTests(unittest.TestCase):
         status, _, body = self.request("POST", "/api/chat", {"messages": []})
         self.assertEqual(status, 400)
         self.assertEqual(json.loads(body), {"error": "No messages provided"})
+
+    def test_chat_requires_a_json_object(self):
+        status, _, body = self.request("POST", "/api/chat", ["Hello"])
+        self.assertEqual(status, 400)
+        self.assertEqual(json.loads(body), {"error": "Expected a JSON object"})
+
+    def test_chat_requires_message_objects(self):
+        status, _, body = self.request("POST", "/api/chat", {"messages": ["Hello"]})
+        self.assertEqual(status, 400)
+        self.assertEqual(json.loads(body), {"error": "Messages must be JSON objects"})
+
+    def test_chat_with_empty_message_content_has_a_client_error(self):
+        status, _, body = self.request("POST", "/api/chat", {"messages": [{"content": ""}]})
+        self.assertEqual(status, 400)
+        self.assertEqual(json.loads(body), {"error": "No messages provided"})
+
+    def test_chat_falls_back_to_general_for_a_non_string_mode(self):
+        reply = self.chat("Hello!", mode=["domain"])
+        general = self.chat("Hello!", mode="general")
+        self.assertEqual(reply, general)
