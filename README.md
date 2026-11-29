@@ -1,4 +1,4 @@
-# Nexus AI 🤖
+# Vireleth 🤖
 
 Your own **agentic, generative & predictive** AI chatbot — with a website to
 navigate. One assistant, three switchable personalities:
@@ -9,30 +9,27 @@ navigate. One assistant, three switchable personalities:
 | 🧬 **Domain Expert** | Genomics, bioinformatics & data analysis |
 | 💼 **Business** | A client-facing helper that showcases your services |
 
-Powered by Claude under the hood, with **agentic tool use** (calculator, clock,
-trend forecaster) and a **predictive** linear-forecasting tool. It runs the
-moment you start it — **no API key needed to try it** (demo mode), and no
-packages to install.
+Vireleth can use Claude or Gemini for conversations. In **demo mode**, the
+calculator, clock, and linear-trend forecaster run locally without an API key.
+The app uses only the Python standard library.
 
 ---
 
-## Quick start (Windows)
+## Quick start
 
-1. Open a terminal in this folder.
+1. Open a terminal in the repository folder.
 2. Run:
 
-   ```
+   ```sh
    python server.py
    ```
 
-3. Open your browser at **http://127.0.0.1:8000**
+3. Open your browser at **http://127.0.0.1:8000**.
 
-That's it. With no API key you're in **demo mode**: the chat UI works and the
-built-in tools (calculator, clock, forecaster) run for real — try
-*"Forecast the trend of 12, 15, 14, 19, 23"* or *"What is (17.5/100)*2480?"*.
+On Windows, you can also start the server by double-clicking `run.bat`.
 
-> There are **no dependencies to install** — it uses only the Python standard
-> library. You just need Python 3 (you have 3.14).
+With no API key, the app starts in **demo mode**. Try *“Forecast the trend of
+12, 15, 14, 19, 23”* or *“What is 17.5% of 2,480?”*.
 
 ---
 
@@ -73,18 +70,29 @@ To change the personalities' behaviour, edit the `SYSTEM_PROMPTS` in
 ## What's inside
 
 ```
-python_code/
+vireleth/
 ├── server.py        # the web server (stdlib only)
 ├── config.py        # branding, model, modes, system prompts  ← customise here
-├── providers.py     # Claude API calls + agentic loop + demo fallback
+├── providers.py     # Claude, Gemini, and offline demo mode
 ├── tools.py         # the tools: calculator, clock, trend forecaster
 ├── static/          # the website (HTML / CSS / JS)
 │   ├── index.html
 │   ├── style.css
 │   └── app.js
+├── tests/           # offline demo server tests
 ├── .env.example     # copy to .env and add your key
 └── README.md
 ```
+
+## Run the tests
+
+```sh
+python -B -m unittest discover -s tests -v
+```
+
+The tests use a local HTTP server in demo mode and need no API keys or external
+services. GitHub Actions runs them on Python 3.12 and 3.14 for pushes and pull
+requests.
 
 ## Feature map
 

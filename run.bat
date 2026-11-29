@@ -1,6 +1,6 @@
 @echo off
-REM Double-click this file (or run it) to start Nexus AI on Windows.
+REM Double-click this file (or run it) to start Vireleth on Windows.
 cd /d "%~dp0"
-echo Starting Nexus AI...
+echo Starting Vireleth...
 python server.py
 pause

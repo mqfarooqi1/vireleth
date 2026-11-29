@@ -24,7 +24,7 @@ _CONTENT_TYPES = {
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "NexusAI/1.0"
+    server_version = "Vireleth/1.0"
 
     # -- helpers -----------------------------------------------------------
     def _send(self, status, body, content_type="application/json; charset=utf-8"):
