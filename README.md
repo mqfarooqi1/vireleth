@@ -115,3 +115,7 @@ requests.
 - **Add memory** – remember users across visits.
 - **Streaming replies** – make answers appear word-by-word.
 - **Image generation** – add a generative-images feature.
+
+## License
+
+Vireleth is available under the [MIT License](LICENSE).
